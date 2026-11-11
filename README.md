@@ -1,0 +1,31 @@
+# ImagineDrive
+
+Research code for a learning-based driving planner: a policy proposes
+trajectories, a driving world model imagines their outcomes, and an
+uncertainty gate rejects plans it does not trust. Planned evaluation on NAVSIM
+and Bench2Drive. Work in progress: stage 1 covers training fundamentals only.
+
+## Environment
+
+    python3 -m venv ~/venvs/imagine
+    source ~/venvs/imagine/bin/activate
+    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+    pip install tensorboard
+
+PyTorch built for CUDA 12.8 or newer is required for RTX 50-series GPUs.
+
+## stage1/
+
+Training fundamentals, built and measured before any driving model.
+
+- toy_linear.py: minimal training loop on a noisy line
+- toy_mlp.py: Dataset, DataLoader, nn.Module, train/validation split
+- bench_precision.py: float32 vs bfloat16 autocast, speed and peak memory
+- bench_loader.py: DataLoader num_workers scaling
+- ddp_logged.py: two-process DistributedDataParallel (gloo, CPU) with
+  atomic checkpoints, restart from checkpoint, TensorBoard logging and a
+  per-run config.json
+
+Run the DDP example:
+
+    torchrun --nproc_per_node=2 stage1/ddp_logged.py --epochs 6 --run-dir runs/exp1
