@@ -3,7 +3,14 @@
 Research code for a learning-based driving planner: a policy proposes
 trajectories, a driving world model imagines their outcomes, and an
 uncertainty gate rejects plans it does not trust. Planned evaluation on NAVSIM
-and Bench2Drive. Work in progress: stage 1 covers training fundamentals only.
+and Bench2Drive. Work in progress.
+
+## Progress
+
+| Stage | Status | Result |
+|---|---|---|
+| stage1/ | done | training fundamentals: loop, precision, data loading, DDP with restart |
+| phase1_navsim/ | in progress | NAVSIM pipeline on 4x A100; constant velocity 20.6 (= published); TransFuser seed 0 PDMS 83.1 (published 84.0) |
 
 ## Environment
 

@@ -1,0 +1,6 @@
+NAVSIM branch: HEAD
+NAVSIM commit: 0811876c274e8b058ab2be9b3dcd4d37bd23f177
+Python: Python 3.9.23
+torch 2.0.1+cu117 | CUDA 11.7 | lightning 2.2.1
+Driver: 595.99.02
+GPUs: 4 NVIDIA A100-PCIE-40GB
