@@ -55,12 +55,7 @@ g += ["", "All scenarios at a glance:", "", '<img src="media/00_all_plans.png" w
       f"<sub>{credit} Made with `scripts/show_hazelwood.py`; gallery by `scripts/make_gallery.py`.</sub>"]
 put(repo / "phase1_navsim/README.md", "<!-- gallery:start -->", "<!-- gallery:end -->", "\n".join(g))
 
-t = ["## Phase 1 in pictures", "",
-     f'<img src="phase1_navsim/media/{rows[0][1]}" width="300"> '
-     + (f'<img src="phase1_navsim/media/{rows[0][2]}" width="420">' if rows and rows[0][2] else ""), "",
-     "TransFuser's plan vs the human driver, Hazelwood, Pittsburgh. "
-     "More in [phase1_navsim/README.md](phase1_navsim/README.md#seeing-it-drive-pittsburgh-hazelwood).", "",
-     f"<sub>{credit}</sub>"]
+t = ["## Phase 1 in pictures: TransFuser driving in Hazelwood, Pittsburgh", ""] + [line.replace('src="media/', 'src="phase1_navsim/media/') for line in g[2:]]
 put(repo / "README.md", "<!-- teaser:start -->", "<!-- teaser:end -->", "\n".join(t))
 
 total = sum(f.stat().st_size for f in media.iterdir()) / 1e6

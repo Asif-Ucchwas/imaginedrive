@@ -10,7 +10,7 @@ and Bench2Drive. Work in progress.
 | Stage | Status | Result |
 |---|---|---|
 | stage1/ | done | training fundamentals: loop, precision, data loading, DDP with restart |
-| phase1_navsim/ | in progress | NAVSIM pipeline on 4x A100; constant velocity 20.6 (= published); TransFuser seed 0 PDMS 83.1 (published 84.0) |
+| phase1_navsim/ | done | NAVSIM pipeline on 4x A100; official TransFuser checkpoints score 83.87 here (published 84.0); our 3 training runs 82.53; multi-GPU resume test 7/7; Hazelwood gallery below |
 
 ## Environment
 
@@ -38,11 +38,20 @@ Run the DDP example:
     torchrun --nproc_per_node=2 stage1/ddp_logged.py --epochs 6 --run-dir runs/exp1
 
 <!-- teaser:start -->
-## Phase 1 in pictures
+## Phase 1 in pictures: TransFuser driving in Hazelwood, Pittsburgh
 
-<img src="phase1_navsim/media/01_a479822714c6558b_plan.png" width="300"> <img src="phase1_navsim/media/01_a479822714c6558b_cameras.gif" width="420">
+Each row is one real 7-second moment from the navtest set, recorded in Pittsburgh's hilly Hazelwood neighborhood. **Left:** top-down view; the human driver's actual path and TransFuser's planned path for the next 4 seconds. **Right:** all 8 car cameras over the clip, with the top-down map in the middle.
 
-TransFuser's plan vs the human driver, Hazelwood, Pittsburgh. More in [phase1_navsim/README.md](phase1_navsim/README.md#seeing-it-drive-pittsburgh-hazelwood).
+| Plan: human vs TransFuser | 8 cameras |
+|---|---|
+| <img src="phase1_navsim/media/01_a479822714c6558b_plan.png" width="320"><br>`a479822714c6558b` | <img src="phase1_navsim/media/01_a479822714c6558b_cameras.gif" width="420"> |
+| <img src="phase1_navsim/media/02_45c4158a235e514a_plan.png" width="320"><br>`45c4158a235e514a` | <img src="phase1_navsim/media/02_45c4158a235e514a_cameras.gif" width="420"> |
+| <img src="phase1_navsim/media/03_c5fb72e3a0855c1b_plan.png" width="320"><br>`c5fb72e3a0855c1b` | <img src="phase1_navsim/media/03_c5fb72e3a0855c1b_cameras.gif" width="420"> |
+| <img src="phase1_navsim/media/04_8e511022e0e95a13_plan.png" width="320"><br>`8e511022e0e95a13` | <img src="phase1_navsim/media/04_8e511022e0e95a13_cameras.gif" width="420"> |
 
-<sub>Data: NAVSIM / OpenScene, built on nuPlan by Motional, used under CC BY-NC-SA 4.0 (non-commercial). Model: TransFuser trained by me on the RICS lab server.</sub>
+All scenarios at a glance:
+
+<img src="phase1_navsim/media/00_all_plans.png" width="100%">
+
+<sub>Data: NAVSIM / OpenScene, built on nuPlan by Motional, used under CC BY-NC-SA 4.0 (non-commercial). Model: TransFuser trained by me on the RICS lab server. Made with `scripts/show_hazelwood.py`; gallery by `scripts/make_gallery.py`.</sub>
 <!-- teaser:end -->
