@@ -51,3 +51,22 @@ while the published navtest numbers are v1 PDMS.
 
 Not in this repository: the dataset (download it from the source under its
 license), caches and checkpoints.
+
+<!-- gallery:start -->
+## Seeing it drive: Pittsburgh, Hazelwood
+
+Each row is one real 7-second moment from the navtest set, recorded in Pittsburgh's hilly Hazelwood neighborhood. **Left:** top-down view; the human driver's actual path and TransFuser's planned path for the next 4 seconds. **Right:** all 8 car cameras over the clip, with the top-down map in the middle.
+
+| Plan: human vs TransFuser | 8 cameras |
+|---|---|
+| <img src="media/01_a479822714c6558b_plan.png" width="320"><br>`a479822714c6558b` | <img src="media/01_a479822714c6558b_cameras.gif" width="420"> |
+| <img src="media/02_45c4158a235e514a_plan.png" width="320"><br>`45c4158a235e514a` | <img src="media/02_45c4158a235e514a_cameras.gif" width="420"> |
+| <img src="media/03_c5fb72e3a0855c1b_plan.png" width="320"><br>`c5fb72e3a0855c1b` | <img src="media/03_c5fb72e3a0855c1b_cameras.gif" width="420"> |
+| <img src="media/04_8e511022e0e95a13_plan.png" width="320"><br>`8e511022e0e95a13` | <img src="media/04_8e511022e0e95a13_cameras.gif" width="420"> |
+
+All scenarios at a glance:
+
+<img src="media/00_all_plans.png" width="100%">
+
+<sub>Data: NAVSIM / OpenScene, built on nuPlan by Motional, used under CC BY-NC-SA 4.0 (non-commercial). Model: TransFuser trained by me on the RICS lab server. Made with `scripts/show_hazelwood.py`; gallery by `scripts/make_gallery.py`.</sub>
+<!-- gallery:end -->

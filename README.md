@@ -36,3 +36,13 @@ Training fundamentals, built and measured before any driving model.
 Run the DDP example:
 
     torchrun --nproc_per_node=2 stage1/ddp_logged.py --epochs 6 --run-dir runs/exp1
+
+<!-- teaser:start -->
+## Phase 1 in pictures
+
+<img src="phase1_navsim/media/01_a479822714c6558b_plan.png" width="300"> <img src="phase1_navsim/media/01_a479822714c6558b_cameras.gif" width="420">
+
+TransFuser's plan vs the human driver, Hazelwood, Pittsburgh. More in [phase1_navsim/README.md](phase1_navsim/README.md#seeing-it-drive-pittsburgh-hazelwood).
+
+<sub>Data: NAVSIM / OpenScene, built on nuPlan by Motional, used under CC BY-NC-SA 4.0 (non-commercial). Model: TransFuser trained by me on the RICS lab server.</sub>
+<!-- teaser:end -->
