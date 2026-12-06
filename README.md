@@ -5,6 +5,18 @@ trajectories, a driving world model imagines their outcomes, and an
 uncertainty gate rejects plans it does not trust. Planned evaluation on NAVSIM
 and Bench2Drive. Work in progress.
 
+<!-- headline:start -->
+**Phase 1 result:** reproduced TransFuser on the NAVSIM benchmark on 4x A100. The official checkpoints score
+**83.87 PDMS** on this setup vs **84.0 published**; my own three training runs reach **82.53**.
+
+<img src="phase1_navsim/report/chart_pdms_all_models.png" width="680">
+
+[Read the 5-page findings report (PDF)](phase1_navsim/report/ImagineDrive_Stage1_Findings.pdf) ·
+[All scores](phase1_navsim/results/SUMMARY.md) ·
+[Resume test](phase1_navsim/results/RESUME_TEST.md) ·
+[Dataset check](phase1_navsim/results/DATA_REPORT.md)
+<!-- headline:end -->
+
 ## Progress
 
 | Stage | Status | Result |
